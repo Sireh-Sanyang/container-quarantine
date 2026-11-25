@@ -1,1 +1,13 @@
-git
+apiVersion: v1
+kind: Pod
+metadata:
+  name: protected
+  labels:
+    app: protected
+spec:
+  containers:
+    - name: protected
+      image: protected-api
+      imagePullPolicy: Never
+      ports:
+        - containerPort: 5000

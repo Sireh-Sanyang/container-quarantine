@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: detector
+  labels:
+    app: detector
+spec:
+  serviceAccountName: detector
+  containers:
+    - name: detector
+      image: detector
+      imagePullPolicy: Never
