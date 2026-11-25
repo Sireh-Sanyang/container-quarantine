@@ -1,3 +1,4 @@
+# Pod for the attacker
 apiVersion: v1
 kind: Pod
 metadata:
@@ -8,4 +9,5 @@ spec:
   containers:
     - name: attacker
       image: attacker
-      imagePullPolicy: Never
+      imagePullPolicy: Never  # use the imported image, don't download
+      # no ports: the attacker only sends traffic

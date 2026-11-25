@@ -1,13 +1,14 @@
+# Pod for the protected app
 apiVersion: v1
 kind: Pod
 metadata:
   name: protected
   labels:
-    app: protected
+    app: protected            # sticker used by the Service to find this pod
 spec:
   containers:
     - name: protected
-      image: protected-api
-      imagePullPolicy: Never
+      image: protected-api    # the image built from protected-system/api
+      imagePullPolicy: Never  # use the imported image, don't download
       ports:
-        - containerPort: 5000
+        - containerPort: 5000 # the app listens on port 5000

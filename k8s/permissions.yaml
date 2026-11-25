@@ -1,8 +1,12 @@
+# RBAC: gives the detector only the permissions it needs.
+
+# 1. An identity for the detector pod
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: detector
 ---
+# 2. The permissions: see, list and label pods; read pod logs
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -15,6 +19,7 @@ rules:
     resources: ["pods/log"]
     verbs: ["get"]
 ---
+# 3. Connect the permissions to the detector's identity
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:

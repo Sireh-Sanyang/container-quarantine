@@ -1,10 +1,11 @@
+# Service: gives the protected app a fixed address, http://protected:5000
 apiVersion: v1
 kind: Service
 metadata:
   name: protected
 spec:
   selector:
-    app: protected
+    app: protected            # send traffic to pods with this sticker
   ports:
-    - port: 5000
-      targetPort: 5000
+    - port: 5000              # the Service's port
+      targetPort: 5000        # the pod's port

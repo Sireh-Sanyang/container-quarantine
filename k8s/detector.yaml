@@ -1,3 +1,4 @@
+# Pod for the detector
 apiVersion: v1
 kind: Pod
 metadata:
@@ -5,8 +6,8 @@ metadata:
   labels:
     app: detector
 spec:
-  serviceAccountName: detector
+  serviceAccountName: detector  # run with the detector identity (permissions.yaml)
   containers:
     - name: detector
       image: detector
-      imagePullPolicy: Never
+      imagePullPolicy: Never    # use the imported image, don't download
