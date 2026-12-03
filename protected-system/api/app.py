@@ -3,7 +3,7 @@ from flask import Flask, jsonify, request   # Flask makes web apps, jsonify send
 
 app = Flask(__name__)              # create the web app
 
-USERS = {"admin": "sercret123","student": "pass345"}
+USERS = {"admin": "secret123","student": "pass345"}
   
 
 # Main page: visiting "/" returns a message
