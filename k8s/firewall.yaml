@@ -1,0 +1,13 @@
+# Firewall: isolates any pod labeled quarantine=true
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: quarantine-firewall
+spec:
+  podSelector:
+    matchLabels:
+      quarantine: "true"      # applies only to pods with this sticker
+  policyTypes:
+    - Ingress                 # control traffic coming in
+    - Egress                  # control traffic going out
+  # No allow list = nothing is allowed in or out
