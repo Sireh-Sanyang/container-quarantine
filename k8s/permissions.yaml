@@ -6,7 +6,7 @@ kind: ServiceAccount
 metadata:
   name: detector
 ---
-# 2. The permissions: see, list and label pods; read pod logs
+# 2. The permissions
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -14,10 +14,13 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: ["pods"]
-    verbs: ["get", "list", "patch"]
+    verbs: ["get", "list", "patch"]     # see, list and label pods
   - apiGroups: [""]
     resources: ["pods/log"]
-    verbs: ["get"]
+    verbs: ["get"]                      # read pod logs
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]            # run a command inside a pod (to read the packet counter)
 ---
 # 3. Connect the permissions to the detector's identity
 apiVersion: rbac.authorization.k8s.io/v1

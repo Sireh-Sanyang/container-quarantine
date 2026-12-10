@@ -29,6 +29,6 @@ def login():
 
 # Start the web server on port 5000.
 # 0.0.0.0 = accept visitors from outside the container.
-# Must stay at the bottom: the server keeps running here.
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
